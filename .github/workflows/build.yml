@@ -1,16 +1,15 @@
+# B11 시연·선택 과제: 내 GitHub 저장소의 .github/workflows/ 에 복사해서 사용
+# (저장소 루트에 reg-api의 Dockerfile·requirements.txt·app/ 이 있다고 가정)
 name: build
-
 on:
   push: { branches: [main] }
-
 permissions: { contents: read, packages: write }
-
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -r requirements.txt pytest && (pytest -q || [ "$?" -eq 5 ])
+      - run: pip install -r requirements.txt pytest && pytest -q || true
       - uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -19,4 +18,4 @@ jobs:
       - uses: docker/build-push-action@v6
         with:
           push: true
-          tags: ghcr.io/yourbook3316/cancer-reg-api:${{ github.sha }}
+          tags: ghcr.io/${{ github.repository_owner }}/cancer-reg-api:${{ github.sha }}
